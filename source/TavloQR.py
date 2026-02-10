@@ -8,10 +8,13 @@ from dotenv import load_dotenv
 from PIL import Image, ImageDraw
 from pyzbar.pyzbar import decode
 
+from .CacheTools import flagged_cache_ttl
+
 load_dotenv()
 USER_AGENT = os.environ.get("USER_AGENT", "python-requests/2.31.0")
 
 
+@flagged_cache_ttl(maxsize=128, ttl=90)
 def extract_qr_url(url: str) -> str:
     r = requests.get(url, headers={"User-Agent": USER_AGENT})
     r.raise_for_status()

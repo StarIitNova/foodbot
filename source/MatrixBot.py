@@ -68,7 +68,7 @@ class MatrixBot:
         self._commands = {}
         self.init_at = int(time.time() * 1000)
 
-    def on_command(self, command_name):
+    def on_command(self, command_name: str):
         """
         Decorator for registering a command callback
         Usage:
